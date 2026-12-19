@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Origami koi experiment</title>
+<style>html,body{margin:0;height:100%;background:#f3eee3;overflow:hidden}canvas{width:100%;height:100%;display:block}p{position:fixed;left:0;right:0;bottom:14px;text-align:center;margin:0;font:12px/1.4 sans-serif;letter-spacing:.2em;color:#8a8172}</style></head><body><canvas id="c"></canvas><p>ORIGAMI KOI · EXPERIMENT</p>
+<script>
+if(window!==top)document.querySelector('p').textContent='';
+const c=document.getElementById('c'),x=c.getContext('2d');let mx=-999,my=-999;addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});
+const shade=(hex,k)=>{const n=parseInt(hex.slice(1),16),f=v=>Math.max(0,Math.min(255,k>0?v+(255-v)*k:v*(1+k)))|0;return`rgb(${f(n>>16)},${f(n>>8&255)},${f(n&255)})`};
+// one flat paper facet: its tone depends on which way it faces the light, and its edge is a crease
+function facet(pts,col,tilt=0){const[a,b,d]=pts,dx=(b[0]+d[0])/2-a[0],dy=(b[1]+d[1])/2-a[1],light=Math.cos(Math.atan2(dy,dx)+2.3)*.12+tilt;
+ x.beginPath();pts.forEach((p,i)=>i?x.lineTo(...p):x.moveTo(...p));x.closePath();x.fillStyle=x.strokeStyle=shade(col,light);x.lineWidth=.6;x.stroke();x.fill();
+ x.strokeStyle='rgba(20,14,10,.22)';x.lineWidth=.7;x.stroke()}
+function koi(f,t){const s=f.s,W=[0,17,24,19,11,4],SEG=34*s,pts=[];
+ // each joint follows the path a moment behind the one before it, so the folds bend as it swims
+ for(let i=0;i<W.length;i++){const[px,py]=f.path(t-i*SEG/f.speed);pts.push([px,py])}
+ const J=pts.map((p,i)=>{const A=pts[Math.max(0,i-1)],B=pts[Math.min(pts.length-1,i+1)],d=Math.hypot(A[0]-B[0],A[1]-B[1])||1,fx=(A[0]-B[0])/d,fy=(A[1]-B[1])/d,wave=Math.sin(t*.005-i*.9+f.ph)*i*2.2*s,o=[p[0]-fy*wave,p[1]+fx*wave];
+  return{m:o,f:[fx,fy],l:[o[0]-fy*W[i]*s,o[1]+fx*W[i]*s],r:[o[0]+fy*W[i]*s,o[1]-fx*W[i]*s]}});
+ const at=(j,fwd,side)=>[J[j].m[0]+J[j].f[0]*fwd*s-J[j].f[1]*side*s,J[j].m[1]+J[j].f[1]*fwd*s+J[j].f[0]*side*s];
+ const flap=Math.sin(t*.004+f.ph)*9;
+ // folded pectoral and pelvic fins
+ for(const d of[-1,1]){facet([at(1,4,d*14),at(2,-20,d*(58+flap)),at(2,6,d*20)],f.paper,.1*d);facet([at(2,6,d*20),at(2,-20,d*(58+flap)),at(3,4,d*14)],f.paper,-.18*d);
+  facet([at(3,6,d*12),at(4,-12,d*(32+flap*.5)),at(4,2,d*7)],f.accent,-.1)}
+ // forked tail, two folded leaves
+ const sw=Math.sin(t*.005-5.2+f.ph)*14;for(const d of[-1,1]){const tip=at(5,-62,d*36+sw),mid=at(5,-34,sw*.6),root=J[5].m;facet([root,at(5,-12,d*14+sw*.3),tip],f.paper,.14*d);facet([root,tip,mid],f.accent,-.14*d)}
+ // body: a ridge down the middle splits each section into a lit half and a shaded half
+ for(let i=1;i<5;i++){const A=J[i],B=J[i+1],red=f.patch.includes(i),col=red?f.accent:f.paper;facet([A.l,B.l,A.m],col,.16);facet([A.m,B.l,B.m],col,.06);facet([A.m,B.m,A.r],col,-.12);facet([A.r,B.m,B.r],col,-.22)}
+ // folded head
+ const H=J[1],nose=at(0,4,0),cheekL=at(0,-12,13),cheekR=at(0,-12,-13),hc=f.patch.includes(0)?f.accent:f.paper;
+ facet([nose,cheekL,H.m],hc,.2);facet([cheekL,H.l,H.m],hc,.08);facet([nose,H.m,cheekR],hc,-.08);facet([cheekR,H.m,H.r],hc,-.2);
+ for(const d of[-1,1]){const e=at(0,-13,d*9);x.fillStyle='#14110d';x.beginPath();x.arc(...e,2.6*s,0,7);x.fill();x.strokeStyle='#14110d';x.lineWidth=1.1;x.beginPath();x.moveTo(...at(0,2,d*3));x.lineTo(...at(0,8,d*14));x.lineTo(...at(0,1,d*22));x.stroke()}}
+let W,H,fish;
+function size(){const r=devicePixelRatio||1;W=innerWidth;H=innerHeight;c.width=W*r;c.height=H*r;x.setTransform(r,0,0,r,0,0);
+ const R=Math.min(W,H)*.29,s=Math.max(.6,Math.min(1.6,Math.min(W,H)/520)),w=.00042,ring=a0=>t=>{const a=t*w+a0,r=R+Math.sin(a*3)*R*.07;return[W/2+Math.cos(a)*r,H/2+Math.sin(a)*r]};
+ fish=[{s,ph:0,speed:R*w,path:ring(0),paper:'#f7f3ea',accent:'#c4161c',patch:[0,2,3]},{s,ph:2.4,speed:R*w,path:ring(Math.PI),paper:'#24201e',accent:'#f7f3ea',patch:[0,3]}]}
+size();addEventListener('resize',size);
+let T=0,last=0;(function loop(n){const near=Math.hypot(mx-W/2,my-H/2)<Math.min(W,H)*.42;T+=Math.min(50,n-last)*(near?1.9:1);last=n;x.clearRect(0,0,W,H);
+ x.fillStyle='#c4161c';x.globalAlpha=.9;x.beginPath();x.arc(W/2,H/2,Math.min(W,H)*.09,0,7);x.fill();x.globalAlpha=1;
+ x.shadowColor='rgba(40,25,10,.28)';x.shadowBlur=16;x.shadowOffsetX=7;x.shadowOffsetY=12;fish.forEach(f=>koi(f,T+40000));x.shadowColor='transparent';requestAnimationFrame(loop)})(0);
+</script></body></html>
