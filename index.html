@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Shinzo Igaku mock-up</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&display=swap" media="print" onload="this.media='all'">
 <meta name="claude:search" content="An animated design mock-up of a personal creator site: a huge headline, a flat illustrated samurai with a turning sunflower, a book countdown, an about section and a list of projects. Not a live website.">
 <style>
 :root{--y:#F2B518;--ink:#17130E;--cream:#F7F3EA;--red:#C8432B}
@@ -8,7 +9,7 @@
 body{background:var(--cream);color:var(--ink);font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;overflow-x:hidden}
 nav{position:fixed;top:0;left:0;right:0;z-index:9;display:flex;justify-content:center;gap:clamp(22px,7vw,90px);padding:18px;font-weight:800;letter-spacing:.08em;font-size:13px;mix-blend-mode:difference}
 nav a{color:#fff;text-decoration:none;text-transform:uppercase}
-.big{font-family:Impact,"Haettenschweiler","Arial Narrow",sans-serif;text-transform:uppercase;line-height:.88;letter-spacing:.005em}
+.big{font-family:Impact,"Haettenschweiler",Anton,"Arial Narrow",sans-serif;text-transform:uppercase;line-height:.88;letter-spacing:.005em}
 #hero{height:100vh;min-height:680px;background:#FBF9F4;position:relative;overflow:hidden;text-align:center}
 #hero .kanji{margin-top:58px;font-size:22px;font-weight:700;letter-spacing:.5em;animation:up .9s .1s both}
 #hero h1{font-size:clamp(44px,min(11vw,17vh),170px);color:#111;position:relative;z-index:3;margin-top:6px}
@@ -118,9 +119,35 @@ footer{padding:50px;text-align:center;font-size:12px;color:#8a806e}
 <p>Short books on Japanese philosophy and daily practice, poetry and spoken audio. A sunflower turns to the light. A samurai keeps one discipline, every day.</p></div></section>
 
 <section id="projects"><div class="r"><div class="tag">PROJECTS</div><h2 class="big">What I'm<br>building</h2>
-<div class="list"><div class="row"><span class="big">Pantheon Method</span><em>Breathing and sound</em></div><div class="row"><span class="big">Pantheon Sleep</span><em>Calm nights</em></div><div class="row"><span class="big">Pantheon Fly</span><em>Calm for flying</em></div><div class="row"><span class="big">The Library</span><em>Old books, free to read</em></div><div class="row"><span class="big">Lumi</span><em>A little breathing friend</em></div><div class="row"><span class="big">Myth and Fire</span><em>Old stories</em></div><div class="row"><span class="big">Yoga and Deities</span><em>Texts and legends</em></div><div class="row"><span class="big">Yoga Nidra</span><em>Deep rest</em></div><div class="row"><span class="big">Money Models</span><em>Simple money ideas</em></div><div class="row"><span class="big">Templates</span><em>Websites to use</em></div><div class="row"><span class="big">Sunflower Samurai</span><em>The book</em></div></div></div></section>
+<div class="list"><div class="row"><span class="big">Pantheon Method</span><em>Breathing and sound</em></div><div class="row"><span class="big">Pantheon Sleep</span><em>Calm nights</em></div><!-- Pantheon Fly hidden (founder, 21 Dec) --><div class="row"><span class="big">The Library</span><em>Old books, free to read</em></div><div class="row"><span class="big">Lumi</span><em>A little breathing friend</em></div><div class="row"><span class="big">Myth and Fire</span><em>Old stories</em></div><div class="row"><span class="big">Yoga and Deities</span><em>Texts and legends</em></div><div class="row"><span class="big">Yoga Nidra</span><em>Deep rest</em></div><div class="row"><span class="big">Money Models</span><em>Simple money ideas</em></div><div class="row"><span class="big">Templates</span><em>Websites to use</em></div><div class="row"><span class="big">Sunflower Samurai</span><em>The book</em></div></div></div></section>
 <footer>Mock-up only. Nothing here is a live website.</footer>
 
+<style>/* phones: the landing fits the screen you actually see (iPhone bars included), so the head sits clear of the title */
+@media (max-width:600px){#hero{height:100vh;height:100svh;min-height:520px}#fig{width:min(150vw,66vh);width:min(150vw,66svh)}}
+/* landing bubble by his head */
+#hi{position:absolute;z-index:4;max-width:min(210px,44vw);background:#17130e;color:#f7f3ea;border:3px solid #f7f3ea;outline:3px solid #17130e;border-radius:3px;box-shadow:7px 7px 0 rgba(23,19,14,.28);padding:14px 14px 18px;font:700 12.5px/1.55 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.02em;text-align:left;opacity:0;transform:scale(.7);transform-origin:0 50%;transition:opacity .15s steps(3),transform .25s steps(4);pointer-events:none;image-rendering:pixelated}
+#hi.on{opacity:1;transform:none}#hi.u{transform-origin:50% 100%}
+#hi b{position:absolute;top:-13px;left:10px;background:#bd2a20;color:#fff;border:3px solid #17130e;font:800 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.18em;padding:3px 7px}
+#hi i{position:absolute;right:9px;bottom:5px;font-style:normal;font-size:10px;color:#f2b518;opacity:0}#hi.done i{animation:hiBlink .9s steps(2) infinite}@keyframes hiBlink{0%{opacity:1;transform:translateY(0)}50%{opacity:1;transform:translateY(2px)}}
+#hi:after{content:'';position:absolute;width:9px;height:9px;background:#17130e;box-shadow:0 0 0 3px #f7f3ea}
+#hi.l:after{right:-12px;top:var(--ty,24px)}#hi.r:after{left:-12px;top:var(--ty,24px)}#hi.u:after{left:var(--tx,50%);bottom:-12px;margin-left:-4px}
+#hiwa{display:flex;align-items:center;gap:7px;margin-top:9px;padding:6px 9px;background:#1f6f43;color:#f7f3ea;border:3px solid #f7f3ea;outline:3px solid #17130e;font:800 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-decoration:none;cursor:default;visibility:hidden;pointer-events:none}
+#hi.done #hiwa{visibility:visible;pointer-events:auto;animation:hiPop .25s steps(3)}@keyframes hiPop{from{transform:scale(.6)}}#hiwa em{font-style:normal;font-size:8px;letter-spacing:.15em;background:#f2b518;color:#17130e;padding:2px 4px;margin-left:auto}#hi i{position:static;display:inline-block;margin-left:5px}
+@media (max-width:600px){#hi{font-size:11.5px;padding:12px 12px 16px}}</style>
+<div id="hi" role="status"><b>SHINZO</b><span></span><i aria-hidden="true">&#9660;</i><a id="hiwa" role="button" aria-disabled="true" title="Placeholder: no WhatsApp number set yet" data-placeholder="whatsapp">&#9654; WhatsApp<em>SOON</em></a></div>
+<script>(()=>{const hi=document.getElementById('hi'),sp=hi.querySelector('span'),hero=document.getElementById('hero'),svg=document.getElementById('fig'),say='Fate has connected us. How can I support you?';hero.appendChild(hi);
+ // head points in the figure's own 600x600 drawing: crown, face sides
+ const at=(x,y)=>{const m=svg.getScreenCTM(),h=hero.getBoundingClientRect(),q=new DOMPoint(x,y).matrixTransform(m);return[q.x-h.left,q.y-h.top]};
+ const place=()=>{const W=hero.clientWidth,[cx,top]=at(303,170),[rx]=at(400,300),[lx]=at(206,300),[,eye]=at(303,260),w=hi.offsetWidth,hh=hi.offsetHeight,nm=document.getElementById('nm').getBoundingClientRect().bottom-hero.getBoundingClientRect().top;
+  hi.classList.remove('l','r','u');
+  if(W-rx-22>=w){hi.classList.add('r');hi.style.left=(rx+16)+'px';hi.style.top=Math.max(nm+10,eye-hh*.75)+'px'}
+  else if(top-hh-14>=nm+6){hi.classList.add('u');const L=Math.max(8,Math.min(W-w-8,cx+18-w/2));hi.style.left=L+'px';hi.style.top=(top-hh-14)+'px';hi.style.setProperty('--tx',(cx-L)+'px')}
+  else{hi.classList.add('r');hi.style.left=Math.min(W-w-6,rx+8)+'px';hi.style.top=(nm+8)+'px'}
+  if(hi.classList.contains('r'))hi.style.setProperty('--ty',Math.max(14,Math.min(hh-24,eye-parseFloat(hi.style.top)-6))+'px')};
+ let n=0;const type=()=>{sp.textContent=say.slice(0,++n);if(n<say.length)setTimeout(type,matchMedia('(prefers-reduced-motion: reduce)').matches?0:42);else hi.classList.add('done')};
+ addEventListener('load',()=>setTimeout(()=>{sp.textContent=say;place();sp.textContent='';hi.classList.add('on');type()},1700));
+ addEventListener('resize',()=>{if(hi.classList.contains('on'))place()});
+ addEventListener('scroll',()=>hi.style.opacity=scrollY>innerHeight*.45?0:'',{passive:true})})()</script>
 <style>#fate{position:fixed;z-index:60;width:min(236px,80vw);background:#fff;color:#14100d;border:4px solid #14100d;border-radius:10px;outline:3px solid #fff;box-shadow:0 14px 34px rgba(0,0,0,.35);padding:11px 10px 6px;opacity:0;pointer-events:none;transform:scale(.6);transform-origin:50% 100%;transition:opacity .18s,transform .22s cubic-bezier(.2,1.6,.4,1);font:700 12px/1.35 ui-monospace,Menlo,monospace;text-align:left}
 #fate.on{opacity:1;transform:none;pointer-events:auto}#fate:after{content:'';position:absolute;left:var(--tail,50%);bottom:-16px;width:20px;height:20px;background:#fff;border-right:4px solid #14100d;border-bottom:4px solid #14100d;transform:translateX(-50%) rotate(45deg)}
 #fate small{position:absolute;top:-15px;left:12px;background:#bd2a20;color:#fff;border:3px solid #14100d;border-radius:6px;padding:1px 10px;font:800 12px ui-monospace,Menlo,monospace;letter-spacing:.12em}#fate p{margin:0 14px 4px 0;font-size:12px;min-height:49px}#fate button{position:absolute;top:-13px;right:-11px;width:26px;height:26px;border-radius:50%;border:3px solid #14100d;background:#fff;color:#14100d;font:800 12px/1 ui-monospace,monospace;cursor:pointer;padding:0}#fate button:hover{background:#bd2a20;color:#fff}#fate nav2{display:grid;grid-template-columns:1fr;font-size:11px}
@@ -432,7 +459,7 @@ addEventListener('load',()=>{const N='http://www.w3.org/2000/svg',about=document
  box(496,502,208,134,'#0a0909','#0a0909');f([[506,512],[598,512],[506,634]],'#2a2827');f([[598,512],[598,634],[506,634]],'#1a1919');f([[602,512],[694,512],[694,634]],'#201f1f');f([[602,512],[694,634],[602,634]],'#141313');
  for(const x of[584,616])f([[x,566],[x+8,574],[x,582],[x-8,574]],'#c4261b',.4);
  // the small figure on the top roof (he arrives by jumping down from the block above)
- const fitT=()=>svg.setAttribute('viewBox',innerWidth/innerHeight<.8?`200 ${TOP} 800 ${860-TOP}`:`0 ${TOP} 1200 ${860-TOP}`);fitT();addEventListener('resize',fitT);
+ const fitT=()=>svg.setAttribute('viewBox',innerWidth/innerHeight<.8?`100 ${TOP} 1000 ${860-TOP}`:`0 ${TOP} 1200 ${860-TOP}`);fitT();addEventListener('resize',fitT);
  const roofY=336-PITCH*(FL-1)-13,roof_=makeMan(G);roof_.g.setAttribute('transform',`translate(600 ${roofY}) scale(1.16)`);roof_.pose(0,0);
  // the sword he plants on the roof before he leaps: it stays as the centrepiece
  const sword=document.createElementNS(N,'g');sword.setAttribute('opacity',0);roof_.g.parentNode.appendChild(sword);
@@ -675,6 +702,7 @@ function draw(now){requestAnimationFrame(draw);if(!seen||now-last<15)return;last
   g.fillStyle=g.strokeStyle=`rgb(${col.map(v=>Math.min(255,v*l)|0)})`;g.beginPath();q.forEach(([x,y,z],i)=>{const k=900/(900-z),X=ox+x*k*S,Y2=oy-(y+10)*k*S;i?g.lineTo(X,Y2):g.moveTo(X,Y2)});g.closePath();g.fill();if(edge){g.strokeStyle='rgba(40,32,24,.55)';g.lineWidth=.9}else g.lineWidth=.6;g.stroke()}}
 requestAnimationFrame(draw)})();</script>
 <style>#about{padding-top:210px!important}</style>
+<style>/* phones: keep the princess and the knight as present as on desktop, beside the crest */@media (max-width:600px){#smalltree,#smallpyr{width:46vw!important;height:46vw!important}#smalltree{left:1vw!important}#smallpyr{right:1vw!important}#catch{height:calc(46vw + 180px)!important}#about .crest{width:118px;margin:26px auto 52px}}</style>
 <style>.say{position:absolute;z-index:6;width:min(220px,44vw);box-sizing:border-box;background:#f7f3ea;color:#14100d;border:4px solid #14100d;border-radius:8px;box-shadow:inset 0 0 0 2px #f7f3ea,inset 0 0 0 3px #bd2a20,6px 6px 0 rgba(20,16,13,.18);padding:12px 14px 12px;font:700 13px/1.5 ui-monospace,Menlo,monospace;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s;pointer-events:none;white-space:pre-wrap;text-align:left}
 .say.on{opacity:1;transform:none}.say b{display:block;font-size:10px;letter-spacing:.18em;color:#bd2a20;margin-bottom:2px}.say:before{content:'';position:absolute;left:50%;bottom:-11px;width:14px;height:14px;background:#f7f3ea;border-right:4px solid #14100d;border-bottom:4px solid #14100d;transform:translateX(-50%) rotate(45deg)}.say.done:after{content:'\25BC';position:absolute;right:9px;bottom:3px;font-size:9px;color:#bd2a20;animation:blip .9s steps(2) infinite}@keyframes blip{50%{opacity:0}}</style>
 <script>
